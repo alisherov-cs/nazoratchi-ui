@@ -1,0 +1,103 @@
+import type { ReactNode } from "react";
+import type { NavItem } from "../types/domain";
+import {
+  Activity,
+  BadgeDollarSign,
+  Building2,
+  CalendarCheck2,
+  Clock3,
+  FlagTriangleRight,
+  LayoutDashboard,
+  NotebookPen,
+  ScanLine,
+  Settings2,
+  SquareKanban,
+  Users,
+} from "lucide-react";
+
+export const navItems: Array<NavItem & { iconNode: ReactNode }> = [
+  {
+    key: "dashboard",
+    label: "Boshqaruv",
+    icon: "dashboard",
+    path: "/",
+    iconNode: <LayoutDashboard size={18} />,
+  },
+  {
+    key: "employees",
+    label: "Xodimlar",
+    icon: "users",
+    path: "/employees",
+    iconNode: <Users size={18} />,
+  },
+  {
+    key: "branches",
+    label: "Shoxobchalar",
+    icon: "branches",
+    path: "/branches",
+    iconNode: <Building2 size={18} />,
+  },
+  {
+    key: "schedules",
+    label: "Jadvallar",
+    icon: "schedules",
+    path: "/schedules",
+    iconNode: <CalendarCheck2 size={18} />,
+  },
+  {
+    key: "tasks",
+    label: "Topshiriqlar",
+    icon: "tasks",
+    path: "/tasks",
+    iconNode: <SquareKanban size={18} />,
+  },
+  {
+    key: "holidays",
+    label: "Bayramlar",
+    icon: "holidays",
+    path: "/holidays",
+    iconNode: <FlagTriangleRight size={18} />,
+  },
+  {
+    key: "fines",
+    label: "Jarimalar",
+    icon: "fines",
+    path: "/fines",
+    iconNode: <ScanLine size={18} />,
+  },
+  {
+    key: "salary",
+    label: "Ish haqi",
+    icon: "salary",
+    path: "/salary",
+    iconNode: <BadgeDollarSign size={18} />,
+  },
+  {
+    key: "analytics",
+    label: "Analitika",
+    icon: "analytics",
+    path: "/analytics",
+    iconNode: <Activity size={18} />,
+  },
+  {
+    key: "reports",
+    label: "Hisobotlar",
+    icon: "reports",
+    path: "/reports",
+    iconNode: <NotebookPen size={18} />,
+  },
+  {
+    key: "terminals",
+    label: "Terminallar",
+    icon: "terminals",
+    path: "/terminals",
+    iconNode: <Clock3 size={18} />,
+  },
+  {
+    key: "settings",
+    label: "Sozlamalar",
+    icon: "settings",
+    path: "/settings",
+    iconNode: <Settings2 size={18} />,
+  },
+];

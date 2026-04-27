@@ -1,0 +1,311 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/login-phone",
+    "body": {
+      "phone": "string"
+    }
+  },
+
+  {
+    "method": "POST",
+    "path": "/api/login-username",
+    "body": {
+      "username": "string",
+      "password": "string"
+    }
+  },
+
+  {
+    "method": "POST",
+    "path": "/api/login-otp",
+    "body": {
+      "code": "string"
+    }
+  },
+
+  {
+    "method": "GET",
+    "path": "/api/me",
+    "response": {
+      "phone": "+998999999999",
+      "nextPayment": "2026-04-24T10:00:00+07:00",
+      "status": "active",
+      "lastLogin": "2026-04-24T10:00:00+07:00",
+      "permissions": ["adminstrator"]
+    }
+  },
+
+  {
+    "method": "GET",
+    "path": "/api/filial",
+    "response": [
+      {
+        "id": 1,
+        "name": "test",
+        "address": "test",
+        "radius": "5m",
+        "lat-lang": [123, 123],
+        "status": "active",
+        "employeesCount": 10
+      }
+    ]
+  },
+
+  {
+    "method": "GET",
+    "path": "/api/filial/{id}",
+    "response": {
+      "id": 1,
+      "name": "test",
+      "address": "test",
+      "radius": "5m",
+      "lat-lang": [123, 123],
+      "status": "active",
+      "employeesCount": 10
+    }
+  },
+
+  {
+    "method": "POST",
+    "path": "/api/filial",
+    "body": {
+      "name": "test",
+      "address": "test",
+      "radius": "5m",
+      "lat-lang": [123, 123]
+    }
+  },
+
+  {
+    "method": "GET",
+    "path": "/api/employees",
+    "response": [
+      {
+        "id": 1,
+        "image": "url",
+        "firstName": "test",
+        "lastName": "test",
+        "middleName": null,
+        "phone": "+998999999999",
+        "position": {
+          "name": "ishchi"
+        },
+        "filial": {
+          "name": "savdo bo'limi"
+        },
+        "schedule": {
+          "name": "(09:00-18:00) moslashuvchan"
+        },
+        "status": "late"
+      }
+    ]
+  },
+
+  {
+    "method": "GET",
+    "path": "/api/employees/{id}",
+    "response": {
+      "id": 1,
+      "image": "url",
+      "firstName": "test",
+      "lastName": "test",
+      "middleName": null,
+      "phone": "+998999999999",
+      "position": {
+        "name": "ishchi"
+      },
+      "filial": {
+        "name": "savdo bo'limi"
+      },
+      "schedule": {
+        "name": "(09:00-18:00) moslashuvchan"
+      },
+      "status": "late"
+    }
+  },
+
+  {
+    "method": "POST",
+    "path": "/api/employees",
+    "body": {
+      "firstName": "test",
+      "lastName": "test",
+      "middleName": null,
+      "phone": "+998999999999",
+      "positionId": 1,
+      "filialId": 1,
+      "image": "url",
+      "scheduleId": 1
+    }
+  },
+
+  {
+    "method": "POST",
+    "path": "/api/schedule",
+    "body": {
+      "type": "adaptive", // adaptive | flexible
+      "name": "test",
+      "startDate": "2026-04-24T10:00:00+07:00",
+      "loop": 5,
+      "workStart": "09:00",
+      "workEnd": "18:00",
+      "brakeStart": "12:00",
+      "brakeEnd": "13:00",
+      "extraHours": false,
+      "departmentId": 1
+    }
+  },
+
+  {
+    "method": "GET",
+    "path": "/api/schedule",
+    "response": [
+      {
+        "id": 1,
+        "type": "adaptive",
+        "name": "test",
+        "startDate": "2026-04-24T10:00:00+07:00",
+        "loop": 5,
+        "workStart": "09:00",
+        "workEnd": "18:00",
+        "brakeStart": "12:00",
+        "brakeEnd": "13:00",
+        "extraHours": false,
+        "department": {
+          "name": "savdo bo'limi"
+        }
+      }
+    ]
+  },
+
+  {
+    "method": "POST",
+    "path": "/api/holiday",
+    "body": {
+      "name": "test",
+      "description": "test",
+      "date": "2026-04-24T10:00:00+07:00",
+      "yearlyLoop": true,
+      "filialId": 1,
+      "departmentId": 1,
+      "positionId": 1,
+      "scheduleId": 1
+    }
+  },
+
+  {
+    "method": "GET",
+    "path": "/api/holiday",
+    "response": [
+      {
+        "id": 1,
+        "name": "test",
+        "description": "test",
+        "date": "2026-04-24T10:00:00+07:00",
+        "yearlyLoop": true,
+        "filial": {
+          "name": "savdo bo'limi"
+        },
+        "department": {
+          "name": "savdo bo'limi"
+        },
+        "position": {
+          "name": "ishchi"
+        },
+        "schedule": {
+          "name": "(09:00-18:00) moslashuvchan"
+        }
+      }
+    ]
+  },
+
+  {
+    "method": "POST",
+    "path": "/api/department",
+    "body": {
+      "name": "savdo bo'limi"
+    }
+  },
+
+  {
+    "method": "GET",
+    "path": "/api/department",
+    "response": [
+      {
+        "id": 1,
+        "name": "savdo bo'limi"
+      }
+    ]
+  },
+
+  {
+    "method": "POST",
+    "path": "/api/position",
+    "body": {
+      "name": "savdo"
+    }
+  },
+
+  {
+    "method": "GET",
+    "path": "/api/position",
+    "response": [
+      {
+        "id": 1,
+        "name": "savdo"
+      }
+    ]
+  },
+
+  {
+    "method": "POST",
+    "path": "/api/terminal",
+    "body": {
+      "name": "test",
+      "location": [41.2995, 69.2401],
+      "IP": "127.0.0.1"
+    }
+  },
+
+  {
+    "method": "GET",
+    "path": "/api/terminal",
+    "response": [
+      {
+        "id": 1,
+        "name": "test",
+        "location": [41.2995, 69.2401],
+        "IP": "127.0.0.1",
+        "type": "online", // online | offline | syncing
+        "lastUpdate": "2026-04-24T10:00:00+07:00"
+      }
+    ]
+  },
+
+  {
+    "method": "POST",
+    "path": "/api/task",
+    "body": {
+      "name": "test",
+      "description": "test",
+      "employees": [1, 2, 3],
+      "priority": 1 // 1 = law | 2 = medium | 3 = high
+    }
+  },
+
+  {
+    "method": "GET",
+    "path": "/api/task",
+    "response": [
+      {
+        "id": 1,
+        "type": "created", // created | inProgress | done
+        "name": "test",
+        "description": "test",
+        "employees": [1, 2, 3],
+        "priority": 1 // 1 = law | 2 = medium | 3 = high
+      }
+    ]
+  }
+]
